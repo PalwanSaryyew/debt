@@ -275,6 +275,23 @@ class CurrencyTotals {
   double get netBalance => lentRemaining - borrowedRemaining;
 }
 
+class DebtPaymentAllocation {
+  const DebtPaymentAllocation({
+    required this.item,
+    required this.allocatedAmount,
+  });
+
+  final DebtWithPayments item;
+  final double allocatedAmount;
+
+  double get remainingAfter {
+    final left = item.remainingAmount - allocatedAmount;
+    return left <= 0.005 ? 0 : left;
+  }
+
+  bool get willSettle => remainingAfter <= 0.005;
+}
+
 class PersonOverview {
   const PersonOverview({
     required this.person,
@@ -313,6 +330,97 @@ class PersonOverview {
 
   bool get hasNegativeDebt =>
       totalsByCurrency.values.any((t) => t.netBalance < -0.005);
+
+  List<DebtType> get openDebtTypes {
+    final types = <DebtType>[];
+    if (debts.any((d) => !d.isSettled && d.debt.type == DebtType.lent)) {
+      types.add(DebtType.lent);
+    }
+    if (debts.any((d) => !d.isSettled && d.debt.type == DebtType.borrowed)) {
+      types.add(DebtType.borrowed);
+    }
+    return types;
+  }
+
+  List<String> openCurrenciesFor(DebtType type) {
+    final seen = <String>{};
+    final result = <String>[];
+    for (final item in debts) {
+      if (!item.isSettled &&
+          item.debt.type == type &&
+          seen.add(item.debt.currency)) {
+        result.add(item.debt.currency);
+      }
+    }
+    return result;
+  }
+
+  /// Open debts of [type] and [currency], ordered oldest-first (FIFO) for
+  /// sequential person-level payment allocation.
+  List<DebtWithPayments> openDebtsFor({
+    required DebtType type,
+    required String currency,
+  }) {
+    final open = debts
+        .where(
+          (d) =>
+              !d.isSettled &&
+              d.debt.type == type &&
+              d.debt.currency == currency,
+        )
+        .toList();
+    open.sort((a, b) {
+      final byDate = a.debt.createdAt.compareTo(b.debt.createdAt);
+      if (byDate != 0) return byDate;
+      return a.debt.id.compareTo(b.debt.id);
+    });
+    return open;
+  }
+
+  double totalRemainingFor({
+    required DebtType type,
+    required String currency,
+  }) {
+    return openDebtsFor(type: type, currency: currency)
+        .fold<double>(0, (sum, item) => sum + item.remainingAmount);
+  }
+
+  /// Plans how a person-level [amount] payment is distributed across open
+  /// debts of [type] and [currency], oldest first.
+  List<DebtPaymentAllocation> planPaymentAllocation({
+    required DebtType type,
+    required String currency,
+    required double amount,
+  }) {
+    if (amount <= 0.005) return const [];
+
+    final openDebts = openDebtsFor(type: type, currency: currency);
+    final allocations = <DebtPaymentAllocation>[];
+    var remainingToAllocate = amount;
+
+    for (final item in openDebts) {
+      if (remainingToAllocate <= 0.005) break;
+      final debtRemaining = item.remainingAmount;
+      if (debtRemaining <= 0.005) continue;
+
+      final isFullSettle = remainingToAllocate >= debtRemaining - 0.005;
+      final allocated = isFullSettle
+          ? debtRemaining
+          : (remainingToAllocate * 100).round() / 100.0;
+      if (allocated <= 0.005) break;
+
+      allocations.add(
+        DebtPaymentAllocation(
+          item: item,
+          allocatedAmount: allocated,
+        ),
+      );
+      remainingToAllocate =
+          ((remainingToAllocate - allocated) * 100).round() / 100.0;
+    }
+
+    return allocations;
+  }
 }
 
 class BackupSnapshot {

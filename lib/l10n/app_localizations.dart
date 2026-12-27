@@ -191,6 +191,9 @@ class AppStrings {
   String get cloudSection => text('cloudSection');
   String get markFullyPaid => text('markFullyPaid');
   String get createdOn => text('createdOn');
+  String get paymentDistribution => text('paymentDistribution');
+  String get paymentForPersonHint => text('paymentForPersonHint');
+  String get willSettle => text('willSettle');
 
   static const Map<String, Map<String, String>> _localizedValues = {
     'tr': {
@@ -301,6 +304,10 @@ class AppStrings {
       'cloudSection': 'Bulut & Yedekleme',
       'markFullyPaid': 'Tamamını Ödendi İşaretle',
       'createdOn': 'Tarih',
+      'paymentDistribution': 'Ödeme Dağılımı',
+      'paymentForPersonHint':
+          'Ödeme en eski kayıttan başlayarak otomatik dağıtılır.',
+      'willSettle': 'Kapanacak',
     },
     'ru': {
       'appTitle': 'Учёт долгов',
@@ -410,6 +417,10 @@ class AppStrings {
       'cloudSection': 'Облако и копии',
       'markFullyPaid': 'Отметить полностью оплаченным',
       'createdOn': 'Дата',
+      'paymentDistribution': 'Распределение оплаты',
+      'paymentForPersonHint':
+          'Оплата автоматически распределяется начиная со старых записей.',
+      'willSettle': 'Погасится',
     },
     'en': {
       'appTitle': 'Debt Tracker',
@@ -519,6 +530,10 @@ class AppStrings {
       'cloudSection': 'Cloud & Backup',
       'markFullyPaid': 'Mark Fully Paid',
       'createdOn': 'Date',
+      'paymentDistribution': 'Payment Distribution',
+      'paymentForPersonHint':
+          'Payment is automatically applied starting from the oldest record.',
+      'willSettle': 'Will settle',
     },
     'tk': {
       'appTitle': 'Bergi Hasaby',
@@ -628,6 +643,10 @@ class AppStrings {
       'cloudSection': 'Bulut we ätiýaçlyk',
       'markFullyPaid': 'Doly tölenen diýip belle',
       'createdOn': 'Sene',
+      'paymentDistribution': 'Töleg paýlanyşy',
+      'paymentForPersonHint':
+          'Töleg iň köne ýazgydan başlap awtomatik paýlanýar.',
+      'willSettle': 'Üzüler',
     },
   };
 }

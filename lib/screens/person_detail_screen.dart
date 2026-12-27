@@ -238,6 +238,27 @@ class PersonDetailScreen extends StatelessWidget {
                         );
                       }).toList(),
                     ),
+                  if (overview.activeDebtsCount > 0) ...[
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        onPressed: () async {
+                          final added = await showAddPaymentSheet(
+                            context,
+                            personOverview: overview,
+                          );
+                          if (added == true && context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text(strings.paymentAdded)),
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.payments_outlined),
+                        label: Text(strings.addPayment),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -263,17 +284,6 @@ class PersonDetailScreen extends StatelessWidget {
                 child: _DebtItemCard(
                   item: item,
                   strings: strings,
-                  onAddPayment: () async {
-                    final added = await showAddPaymentSheet(
-                      context,
-                      debtWithPayments: item,
-                    );
-                    if (added == true && context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(strings.paymentAdded)),
-                      );
-                    }
-                  },
                   onViewHistory: () => _showPaymentHistorySheet(context, item),
                   onMarkFullyPaid: () async {
                     await state.markDebtFullyPaid(item);
@@ -317,7 +327,6 @@ class _DebtItemCard extends StatelessWidget {
   const _DebtItemCard({
     required this.item,
     required this.strings,
-    required this.onAddPayment,
     required this.onViewHistory,
     required this.onMarkFullyPaid,
     required this.onEdit,
@@ -326,7 +335,6 @@ class _DebtItemCard extends StatelessWidget {
 
   final DebtWithPayments item;
   final AppStrings strings;
-  final VoidCallback onAddPayment;
   final VoidCallback onViewHistory;
   final VoidCallback onMarkFullyPaid;
   final VoidCallback onEdit;
@@ -570,13 +578,6 @@ class _DebtItemCard extends StatelessWidget {
                       '${strings.paymentHistory} (${item.payments.length})',
                     ),
                   ),
-                  const Spacer(),
-                  if (!item.isSettled)
-                    FilledButton.tonalIcon(
-                      onPressed: onAddPayment,
-                      icon: const Icon(Icons.payments_outlined, size: 18),
-                      label: Text(strings.addPayment),
-                    ),
                 ],
               ),
             ],
@@ -638,33 +639,11 @@ class _PaymentHistorySheet extends StatelessWidget {
               ),
             ),
           ),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  strings.paymentHistory,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+          Text(
+            strings.paymentHistory,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
                 ),
-              ),
-              if (!currentItem.isSettled)
-                FilledButton.tonalIcon(
-                  onPressed: () async {
-                    final added = await showAddPaymentSheet(
-                      context,
-                      debtWithPayments: currentItem,
-                    );
-                    if (added == true && context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(strings.paymentAdded)),
-                      );
-                    }
-                  },
-                  icon: const Icon(Icons.add_rounded, size: 18),
-                  label: Text(strings.addPayment),
-                ),
-            ],
           ),
           const SizedBox(height: 8),
           Text(

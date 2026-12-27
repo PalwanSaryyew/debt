@@ -156,6 +156,20 @@ class DatabaseHelper {
     );
   }
 
+  Future<void> insertPayments(List<Payment> payments) async {
+    if (payments.isEmpty) return;
+    final db = await database;
+    await db.transaction((txn) async {
+      for (final payment in payments) {
+        await txn.insert(
+          'payments',
+          payment.toMap(),
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+    });
+  }
+
   Future<void> deletePayment(String paymentId) async {
     final db = await database;
     await db.delete('payments', where: 'id = ?', whereArgs: [paymentId]);

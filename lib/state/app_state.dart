@@ -397,6 +397,49 @@ class AppState extends ChangeNotifier {
     return payment;
   }
 
+  /// Distributes [amount] across the person's open debts of [type] and
+  /// [currency] starting from the oldest record (FIFO), saving all resulting
+  /// payments in a single transaction.
+  Future<List<Payment>> addPersonPayment({
+    required String personId,
+    required DebtType type,
+    required String currency,
+    required double amount,
+    DateTime? paidAt,
+    String? note,
+  }) async {
+    final overview = findPersonById(personId);
+    if (overview == null) return const [];
+
+    final allocations = overview.planPaymentAllocation(
+      type: type,
+      currency: currency,
+      amount: amount,
+    );
+    if (allocations.isEmpty) return const [];
+
+    final now = DateTime.now();
+    final effectivePaidAt = paidAt ?? now;
+    final cleanNote = _cleanOptional(note);
+
+    final payments = allocations
+        .map(
+          (allocation) => Payment(
+            id: _uuid.v4(),
+            debtId: allocation.item.debt.id,
+            amount: allocation.allocatedAmount,
+            note: cleanNote,
+            paidAt: effectivePaidAt,
+            createdAt: now,
+          ),
+        )
+        .toList();
+
+    await _db.insertPayments(payments);
+    await _afterLocalMutation();
+    return payments;
+  }
+
   Future<void> deletePayment(String paymentId) async {
     await _db.deletePayment(paymentId);
     await _afterLocalMutation();
