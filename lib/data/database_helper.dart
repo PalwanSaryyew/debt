@@ -95,11 +95,16 @@ class DatabaseHelper {
 
   Future<void> upsertPerson(Person person) async {
     final db = await database;
-    await db.insert(
+    final data = person.toMap();
+    final updated = await db.update(
       'people',
-      person.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
+      data,
+      where: 'id = ?',
+      whereArgs: [person.id],
     );
+    if (updated == 0) {
+      await db.insert('people', data);
+    }
   }
 
   Future<void> deletePerson(String personId) async {
@@ -117,11 +122,16 @@ class DatabaseHelper {
 
   Future<void> upsertDebt(DebtRecord debt) async {
     final db = await database;
-    await db.insert(
+    final data = debt.toMap();
+    final updated = await db.update(
       'debts',
-      debt.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
+      data,
+      where: 'id = ?',
+      whereArgs: [debt.id],
     );
+    if (updated == 0) {
+      await db.insert('debts', data);
+    }
   }
 
   Future<void> deleteDebt(String debtId) async {

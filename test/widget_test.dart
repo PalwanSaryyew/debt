@@ -152,6 +152,53 @@ void main() {
     state.dispose();
   });
 
+  test('Editing person name or debt details preserves all debts and payments',
+      () async {
+    final db = DatabaseHelper(
+      customDbPath: inMemoryDatabasePath,
+      databaseFactoryOverride: databaseFactoryFfi,
+    );
+    addTearDown(db.close);
+
+    final cloud = FakeCloudBackupService();
+    final state = AppState(
+      databaseHelper: db,
+      cloudService: cloud,
+      enableConnectivityStream: false,
+    );
+    await state.initialize();
+
+    final person = await state.addPerson(name: 'Kemal', phone: '+99361111111');
+    final debt = await state.addDebt(
+      personId: person.id,
+      type: DebtType.lent,
+      amount: 1000,
+      currency: 'TMT',
+      note: 'İlk not',
+    );
+    await state.addPayment(debtId: debt.id, amount: 350, note: '1. ödeme');
+
+    // Rename person -> debts and payments must remain intact
+    await state.updatePerson(person.copyWith(name: 'Kemal Yılmaz'));
+    var overview = state.findPersonById(person.id)!;
+    expect(overview.person.name, 'Kemal Yılmaz');
+    expect(overview.debts.length, 1);
+    expect(overview.debts.first.payments.length, 1);
+    expect(overview.debts.first.remainingAmount, 650);
+
+    // Edit debt amount/note -> payments must remain intact
+    await state.updateDebt(debt.copyWith(amount: 1200, note: 'Güncel not'));
+    overview = state.findPersonById(person.id)!;
+    expect(overview.debts.length, 1);
+    expect(overview.debts.first.debt.amount, 1200);
+    expect(overview.debts.first.debt.note, 'Güncel not');
+    expect(overview.debts.first.payments.length, 1);
+    expect(overview.debts.first.paidAmount, 350);
+    expect(overview.debts.first.remainingAmount, 850);
+
+    state.dispose();
+  });
+
   testWidgets('App renders, adds debt, records partial payment, switches to Turkmen',
       (tester) async {
     final db = DatabaseHelper(
