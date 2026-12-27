@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — DebtTrack</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --border: #e2e8f0;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+    h2 {
+      margin-top: 24px;
+      font-size: 1.15rem;
+    }
+    p, li {
+      color: var(--muted);
+    }
+    a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Privacy Policy for DebtTrack</h1>
+      <p><strong>Effective Date:</strong> December 27, 2026</p>
+
+      <p>
+        DebtTrack is designed with privacy first. We do not operate any external servers,
+        analytics, or advertising trackers, and we never collect, sell, or share your personal data.
+      </p>
+
+      <h2>1. Local Data Storage</h2>
+      <p>
+        All people, debt/receivable records, and payment histories you enter in DebtTrack are stored
+        locally on your device in an offline SQLite database.
+      </p>
+
+      <h2>2. Google Drive Backup &amp; Google User Data</h2>
+      <p>
+        If you choose to sign in with your Google Account, DebtTrack requests only the
+        <code>https://www.googleapis.com/auth/drive.file</code> scope. This permission allows the
+        app solely to create, update, and restore its own backup file
+        (<code>DebtTracker/debt_tracker_backup.json</code>) inside your personal Google Drive.
+      </p>
+      <ul>
+        <li>DebtTrack cannot read, modify, or delete any other files in your Google Drive.</li>
+        <li>Your Google account email and name are displayed only inside the app settings screen to show which account is connected.</li>
+        <li>Your data is sent directly between your device and your own Google Drive account; no developer server ever receives your data.</li>
+        <li>DebtTrack's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</li>
+      </ul>
+
+      <h2>3. Data Deletion &amp; Revoking Access</h2>
+      <p>
+        You may sign out at any time inside DebtTrack Settings, delete the
+        <code>DebtTracker</code> folder in your Google Drive, or revoke the app's access from your
+        Google Account permissions page. Uninstalling the app removes local device data.
+      </p>
+
+      <h2>4. Contact</h2>
+      <p>
+        If you have questions about this Privacy Policy, please contact:
+        <a href="mailto:palwansary2@gmail.com">palwansary2@gmail.com</a>
+      </p>
+
+      <p style="margin-top: 28px;"><a href="./">&larr; Back to DebtTrack Home</a></p>
+    </section>
+  </main>
+</body>
+</html>

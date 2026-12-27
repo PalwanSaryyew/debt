@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DebtTrack — Personal Debt &amp; Receivable Tracker</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --border: #e2e8f0;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 2rem;
+    }
+    h2 {
+      margin-top: 28px;
+      font-size: 1.2rem;
+    }
+    p, li {
+      color: var(--muted);
+    }
+    .links {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>DebtTrack</h1>
+      <p>
+        DebtTrack is an offline-first personal debt and receivable tracking Android application
+        available in Turkish, Russian, English, and Turkmen.
+      </p>
+
+      <h2>Key Features</h2>
+      <ul>
+        <li>Track money you owe and money owed to you per person.</li>
+        <li>Record partial or full payments with payment history and remaining balance tracking.</li>
+        <li>Works completely offline with local SQLite storage.</li>
+        <li>Optional backup and restore to your own Google Drive account.</li>
+      </ul>
+
+      <h2>Support &amp; Contact</h2>
+      <p>
+        For questions or support, contact:
+        <a href="mailto:palwansary2@gmail.com">palwansary2@gmail.com</a>
+      </p>
+
+      <div class="links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/PalwanSaryyew/debt">Source Code on GitHub</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
