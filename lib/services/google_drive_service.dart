@@ -54,12 +54,21 @@ abstract class CloudBackupService {
 }
 
 class GoogleDriveBackupService implements CloudBackupService {
+  GoogleDriveBackupService({
+    this.serverClientId = defaultServerClientId,
+  });
+
+  /// Web OAuth Client ID required by Android Credential Manager (`google_sign_in` v7).
+  static const String defaultServerClientId =
+      '1053890790602-5kte2ca6biuae8old6ji7q3b41muualp.apps.googleusercontent.com';
+
   static const List<String> _scopes = <String>[
     drive.DriveApi.driveFileScope,
   ];
   static const String _folderName = 'DebtTracker';
   static const String _backupFileName = 'debt_tracker_backup.json';
 
+  final String serverClientId;
   bool _initialized = false;
   GoogleSignInAccount? _account;
 
@@ -77,7 +86,9 @@ class GoogleDriveBackupService implements CloudBackupService {
 
   Future<void> _ensureInitialized() async {
     if (_initialized) return;
-    await GoogleSignIn.instance.initialize();
+    await GoogleSignIn.instance.initialize(
+      serverClientId: serverClientId.isEmpty ? null : serverClientId,
+    );
     _initialized = true;
   }
 

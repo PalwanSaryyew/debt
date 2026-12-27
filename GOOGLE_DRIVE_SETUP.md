@@ -16,16 +16,19 @@ Uygulama çevrimdışı (internetsiz) olarak hemen çalışır. **Google ile Gir
 3. **Test users** (Test kullanıcıları) kısmına kendi Gmail adresinizi ekleyin.
 4. **Scopes** (Kapsamlar) kısmına `.../auth/drive.file` kapsamını ekleyin.
 
-## 4. Android OAuth Client ID Oluşturun
-1. **APIs & Services → Credentials → Create Credentials → OAuth client ID** yolunu izleyin.
-2. Application type: **Android** seçin.
-3. **Package name:** `com.palwansaryyew.debt_tracker`
-4. **SHA-1 certificate fingerprint:** APK'yı imzaladığınız keystore'un SHA-1 parmak izini girin.
-   - Debug/test imzasının SHA-1 değerini görmek için bilgisayarınızda şu komutu çalıştırabilirsiniz:
-     ```bash
-     keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
-     ```
-   - Çıktıdaki `SHA1:` satırını kopyalayıp yapıştırın ve **Create** (Oluştur) deyin.
+## 4. Android ve Web OAuth Client ID Oluşturun
+1. **Google Auth Platform → Clients → + Create client** yolunu izleyin.
+2. **Android Client:**
+   - Application type: **Android**
+   - **Package name:** `com.palwansaryyew.debt_tracker`
+   - **SHA-1 certificate fingerprint:** APK'yı imzaladığınız keystore'un SHA-1 parmak izi.
+     - Debug/test imzasının SHA-1 değerini görmek için:
+       ```bash
+       keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
+       ```
+3. **Web Application Client (`serverClientId` için):**
+   - Application type: **Web application** seçip bir ad verin (ör. `DebtTrack Web`) ve oluşturun.
+   - Oluşan Web **Client ID** değerini `lib/services/google_drive_service.dart` içindeki `defaultServerClientId` sabitine yazıp APK'yı derleyin.
 
 ## 5. Uygulamada Test Edin
 1. APK'yı telefonunuza kurun.
